@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Fourier Artist</title>
+    <link rel="stylesheet" href="./style.css" />
+</head>
+
+<body>
+    <div id="app">
+        <div class="controls">
+            <h1>Fourier Artist</h1>
+            <p class="status" id="status-text">Draw a continuous line...</p>
+
+            <div class="slider-group">
+                <label for="speed-slider">Speed</label>
+                <input type="range" id="speed-slider" min="0.1" max="5" step="0.1" value="1" disabled>
+            </div>
+
+            <div class="slider-group">
+                <label for="count-slider">Circles (<span id="count-val">0</span>)</label>
+                <input type="range" id="count-slider" min="0" max="100" value="0" disabled>
+            </div>
+
+            <div class="button-group">
+                <button id="reset-btn">Reset</button>
+            </div>
+        </div>
+
+        <div class="footer-description">
+            <h3>About this Visualization</h3>
+            <p>
+                This is a demonstration of the <strong>Discrete Fourier Transform (DFT)</strong>.
+                It takes your drawing and decomposes it into a series of rotating circles (epicycles).
+                Each circle represents a frequency component of your line. As they spin and combine, they reconstruct
+                your original path.
+            </p>
+        </div>
+
+        <canvas id="canvas"></canvas>
+    </div>
+    <!-- Load scripts sequentially -->
+    <script src="./src/dft.js"></script>
+    <script src="./src/epicycles.js"></script>
+    <script src="./src/main.js"></script>
+</body>
+
+</html>
