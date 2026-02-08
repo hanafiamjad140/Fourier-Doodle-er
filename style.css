@@ -54,6 +54,11 @@ canvas {
     flex-direction: column;
     gap: 16px;
     z-index: 10;
+    transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.controls:hover {
+    transform: scale(1.02) rotate(1deg);
 }
 
 .controls * {
@@ -74,6 +79,8 @@ canvas {
     pointer-events: none;
     z-index: 10;
     animation: fadeIn 0.5s ease-out 0.2s backwards;
+    font-family: 'Comic Sans MS', 'Chalkboard SE', sans-serif;
+    /* Goofy font */
 }
 
 .footer-description h3 {
@@ -89,19 +96,24 @@ canvas {
 }
 
 h1 {
-    font-size: 1.5rem;
+    font-size: 1.8rem;
     font-weight: 700;
     margin: 0;
-    background: linear-gradient(45deg, var(--accent-cyan), var(--accent-magenta));
+    background: linear-gradient(45deg, #ff0, #f0f, #0ff);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
+    font-family: 'Comic Sans MS', 'Chalkboard SE', sans-serif;
+    letter-spacing: -1px;
+    text-shadow: 2px 2px 0px rgba(255, 255, 255, 0.1);
 }
 
 .status {
-    font-size: 0.9rem;
-    color: rgba(255, 255, 255, 0.7);
+    font-size: 1rem;
+    color: var(--accent-magenta);
     margin: 0;
+    font-family: monospace;
+    font-weight: bold;
 }
 
 .slider-group {
@@ -126,13 +138,14 @@ input[type=range] {
 
 input[type=range]::-webkit-slider-thumb {
     -webkit-appearance: none;
-    height: 16px;
-    width: 16px;
+    height: 20px;
+    width: 20px;
     border-radius: 50%;
-    background: var(--accent-cyan);
+    background: var(--accent-magenta);
     cursor: pointer;
-    margin-top: -6px;
-    box-shadow: 0 0 10px var(--accent-cyan);
+    margin-top: -8px;
+    box-shadow: 0 0 10px var(--accent-magenta);
+    border: 2px solid white;
 }
 
 input[type=range]::-webkit-slider-runnable-track {
@@ -152,30 +165,48 @@ input[type=range]:disabled {
     display: flex;
     gap: 10px;
     margin-top: 8px;
+    flex-wrap: wrap;
+    /* Allow wrapping */
 }
 
 button {
     background: rgba(255, 255, 255, 0.1);
     border: 1px solid var(--glass-border);
     color: white;
-    padding: 10px 20px;
+    padding: 10px 15px;
     border-radius: 8px;
     font-family: inherit;
     font-size: 0.9rem;
     cursor: pointer;
-    transition: all 0.2s;
+    transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     flex: 1;
     font-weight: 600;
+    white-space: nowrap;
 }
 
 button:hover {
     background: rgba(255, 255, 255, 0.2);
-    transform: translateY(-1px);
+    transform: scale(1.05) rotate(-2deg);
     border-color: rgba(255, 255, 255, 0.3);
 }
 
 button:active {
-    transform: translateY(0);
+    transform: scale(0.95);
+}
+
+.special-btn {
+    background: linear-gradient(45deg, #ff00ff, #00f3ff);
+    color: black;
+    border: none;
+    font-weight: 800;
+    flex: 2;
+    /* Make it bigger */
+}
+
+.special-btn:hover {
+    background: linear-gradient(45deg, #00f3ff, #ff00ff);
+    transform: scale(1.1) rotate(2deg);
+    box-shadow: 0 0 15px var(--accent-magenta);
 }
 
 @keyframes fadeIn {

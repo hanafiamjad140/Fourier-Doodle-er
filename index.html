@@ -11,8 +11,8 @@
 <body>
     <div id="app">
         <div class="controls">
-            <h1>Fourier Artist</h1>
-            <p class="status" id="status-text">Draw a continuous line...</p>
+            <h1>Fourier Doodle-er ✏️</h1>
+            <p class="status" id="status-text">Draw a silly line...</p>
 
             <div class="slider-group">
                 <label for="speed-slider">Speed</label>
@@ -26,16 +26,16 @@
 
             <div class="button-group">
                 <button id="reset-btn">Reset</button>
+                <button id="auto-btn" class="special-btn">Load Silly Doodle 🤪</button>
             </div>
         </div>
 
         <div class="footer-description">
             <h3>About this Visualization</h3>
             <p>
-                This is a demonstration of the <strong>Discrete Fourier Transform (DFT)</strong>.
+                This is a demonstration of the <strong>Discrete Fourier Transform (DFT)</strong>,
+                now used for <em>comedic effect</em>.
                 It takes your drawing and decomposes it into a series of rotating circles (epicycles).
-                Each circle represents a frequency component of your line. As they spin and combine, they reconstruct
-                your original path.
             </p>
         </div>
 
@@ -44,6 +44,7 @@
     <!-- Load scripts sequentially -->
     <script src="./src/dft.js"></script>
     <script src="./src/epicycles.js"></script>
+    <script src="./src/silly_path.js"></script>
     <script src="./src/main.js"></script>
 </body>
 

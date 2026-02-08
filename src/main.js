@@ -5,6 +5,7 @@
 const canvas = document.getElementById('canvas');
 const ctx = canvas.getContext('2d');
 const resetBtn = document.getElementById('reset-btn');
+const autoBtn = document.getElementById('auto-btn'); // NEW
 const statusText = document.getElementById('status-text');
 const speedSlider = document.getElementById('speed-slider');
 const countSlider = document.getElementById('count-slider');
@@ -39,9 +40,36 @@ function enableControls(enable) {
     countSlider.disabled = !enable;
 }
 
+function startFourier(points) {
+    drawing = points; // Set the drawing
+    state = 'FOURIER';
+
+    // Convert to complex
+    const complex = [];
+    for (let i = 0; i < drawing.length; i++) {
+        complex.push({
+            re: drawing[i].x,
+            im: drawing[i].y
+        });
+    }
+
+    fourierX = dft(complex); // returns sorted by amp
+
+    // Update sliders
+    countSlider.max = fourierX.length;
+    countSlider.value = fourierX.length;
+    countVal.textContent = fourierX.length;
+
+    updateStatus("Behold! The Fourier Doodle!");
+    enableControls(true);
+
+    time = 0;
+    path = [];
+}
+
 // Mouse/Touch Events
 function startDrawing(e) {
-    if (state === 'FOURIER') return; // Don't interrupt animation? Or reset? Let's just reset on click
+    if (state === 'FOURIER') return;
     state = 'USER';
     drawing = [];
     fourierX = [];
@@ -68,30 +96,8 @@ function endDrawing() {
     if (drawing.length === 0) return;
 
     updateStatus("Calculating DFT...");
-
-    // Transition to Fourier
-    state = 'FOURIER';
-
-    const complex = [];
-    for (let i = 0; i < drawing.length; i++) {
-        complex.push({
-            re: drawing[i].x,
-            im: drawing[i].y
-        });
-    }
-
-    fourierX = dft(complex); // returns sorted by amp
-
-    // Update sliders
-    countSlider.max = fourierX.length;
-    countSlider.value = fourierX.length;
-    countVal.textContent = fourierX.length;
-
-    updateStatus("Animating...");
-    enableControls(true);
-
-    time = 0;
-    path = [];
+    // Use the common helper
+    startFourier(drawing);
 }
 
 function getPoint(e) {
@@ -121,13 +127,33 @@ resetBtn.addEventListener('click', () => {
     countVal.textContent = '0';
 });
 
+if (autoBtn) {
+    autoBtn.addEventListener('click', () => {
+        if (window.sillyPath) {
+            // Center the silly path to current screen
+            const cx = width / 2;
+            const cy = height / 2;
+            // Assuming silly path is roughly 300-400 range.
+            // Let's just find bounding box center of silly path for better centering?
+            // Or just use as is for now, user can resize.
+            // Actually, let's offset it.
+            const centeredPath = window.sillyPath.map(p => ({
+                x: p.x + (cx - 350), // 350 is approx center of silly path
+                y: p.y + (cy - 350)
+            }));
+            startFourier(centeredPath);
+        } else {
+            console.error("Silly path not loaded");
+        }
+    });
+}
+
 speedSlider.addEventListener('input', (e) => {
     speedMult = parseFloat(e.target.value);
 });
 
 countSlider.addEventListener('input', (e) => {
     countVal.textContent = e.target.value;
-    // Clear path when changing count to avoid glitches?
     path = [];
     time = 0;
 });
@@ -149,10 +175,7 @@ function draw() {
         }
     } else if (state === 'FOURIER' && fourierX.length > 0) {
         const N = fourierX.length;
-
-        // Slice based on slider
         const numCircles = parseInt(countSlider.value);
-        // Always include at least 1 (or 0?)
         const currentFourier = fourierX.slice(0, numCircles);
 
         const v = drawEpicycles(ctx, 0, 0, time, currentFourier);
